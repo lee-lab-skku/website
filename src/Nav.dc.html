@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav style="font-family: Inter, 'Noto Sans KR', sans-serif; background: #0B1220; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="color: #F2F4F8; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.08em">LEE LAB</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="Research.dc.html" style="text-decoration: none; padding: 6px 0; color: {{researchColor}}; border-bottom: 2px solid {{researchLine}}">Research</a>
+<a href="Publications.dc.html" style="text-decoration: none; padding: 6px 0; color: {{pubsColor}}; border-bottom: 2px solid {{pubsLine}}">Publications</a>
+<a href="Team.dc.html" style="text-decoration: none; padding: 6px 0; color: {{teamColor}}; border-bottom: 2px solid {{teamLine}}">Team</a>
+<a href="News.dc.html" style="text-decoration: none; padding: 6px 0; color: {{newsColor}}; border-bottom: 2px solid {{newsLine}}">News</a>
+<a href="Join.dc.html" style="text-decoration: none; padding: 6px 0; color: {{joinColor}}; border-bottom: 2px solid {{joinLine}}">Join</a>
+</div>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":null,"default":"home"},"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = this.props.current ?? 'home';
+    const c = (k) => (cur === k ? '#FFFFFF' : '#C2CAD8');
+    const l = (k) => (cur === k ? '#9D8CFF' : 'transparent');
+    return {
+      researchColor: c('research'), researchLine: l('research'),
+      pubsColor: c('publications'), pubsLine: l('publications'),
+      teamColor: c('team'), teamLine: l('team'),
+      newsColor: c('news'), newsLine: l('news'),
+      joinColor: c('join'), joinLine: l('join')
+    };
+  }
+}
+</script>
+</body>
+</html>
