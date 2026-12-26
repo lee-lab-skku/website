@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<nav style="font-family: Inter, 'Noto Sans KR', sans-serif; background: #072A60; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<nav style="font-family: Inter, 'Noto Sans KR', sans-serif; background: #0B1220; border-bottom: 1px solid rgba(255,255,255,0.08)">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
 <a href="Main.dc.html" style="color: #F2F4F8; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.08em">LEE LAB</a>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
@@ -31,7 +31,7 @@ class Component extends DCLogic {
   renderVals() {
     const cur = this.props.current ?? 'home';
     const c = (k) => (cur === k ? '#FFFFFF' : '#C2CAD8');
-    const l = (k) => (cur === k ? '#8DC63F' : 'transparent');
+    const l = (k) => (cur === k ? '#9D8CFF' : 'transparent');
     return {
       researchColor: c('research'), researchLine: l('research'),
       pubsColor: c('publications'), pubsLine: l('publications'),
